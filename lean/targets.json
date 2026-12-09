@@ -24,6 +24,30 @@
           "value": "附录 A 给出取等时的关系 τ = d/D，因此可能的坐标支持大小决定哪些纯度可以达到熵下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes dimension one, both purity endpoints, zero coordinates and both endpoints of the multiplicity interval.",
+        "correspondence": {
+          "conclusion": "For each equality case a bounded integer δ must exist with support size δd. A natural number expresses the same positive integer witness.",
+          "correspondence": "The finite cardinality and label bijections supply d and d². By Lemma 1, MH-positive equality implies real nonnegative Q, so the frozen domain includes all source equality cases.",
+          "definitions": "Dimensions, frame operators, trace coordinates, purity, nonzero support and entropy follow Eqs. (9), (15), (17), (19)–(20) and Appendix A.",
+          "hypotheses": "The positive semidefinite trace-one matrix has real nonnegative coordinates, derived purity in [1/d, 1] and entropy equal to the middle lower bound of (21).",
+          "reviewer": "site-review-z-CnRdOmZKNOooSaXLtaVTbNL2B2LyZwNbVhRYLbPrE",
+          "scope": "Appendix A establishes attainment at the dimension multiples and proves necessity under (A14) in Lemma 2. The question concerns necessity for the two full source families.",
+          "source_statement": "arXiv:2611.04009v1, Appendix A, printed page 6, immediately before Lemma 2 asks whether the constructed support sizes D = δd exhaust the equality cases."
+        },
+        "dependencies": "The frozen target uses Mathlib and defines its own frame, coordinate, entropy and support functions. The separate Solution imports the pinned TrureTuring module.",
+        "domains": "The target uses finite complex matrices of positive dimension and finite labels for MUB KD or a Gross tensor frame of n positive and q positive odd.",
+        "evidence": {
+          "audit_sha256": "7537a31e248572ddc393a7484a89a714be3c45c7f78552002d81e062b3565d05",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c429fe5b1b9953c743d99f0e08e181d3db84d9b2e07b64e9db67a80873f6839"
+        },
+        "nonvacuity": "The normalized identity is a state giving the uniform distribution on d² coordinates and saturating at τ = 1/d. Eqs. (A9)–(A13) give further equality cases.",
+        "preparer": "site-publication-ec99c15feae7f87a10b012c4a291274d16a4a4de",
+        "reviewer": "site-review-z-CnRdOmZKNOooSaXLtaVTbNL2B2LyZwNbVhRYLbPrE",
+        "source_sha256": "72020963b1b81686961e731f1d635c5b89b9edec9769021839aae44509d193eb",
+        "target_digest": "0ca53fde6c681e73ebbe096d867cd19a36a5e575ef248a91ff9fa0ef916c3290"
+      },
       "source": {
         "authors": [
           "Jonathan J. Thio",
@@ -37,7 +61,7 @@
         "revision": "ec99c15feae7f87a10b012c4a291274d16a4a4de",
         "sha256": "72020963b1b81686961e731f1d635c5b89b9edec9769021839aae44509d193eb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0ca53fde6c681e73ebbe096d867cd19a36a5e575ef248a91ff9fa0ef916c3290"
     }
   }

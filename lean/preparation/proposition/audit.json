@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is allowed. The positive-cardinality premise excludes dimension zero and either frame witness gives a nonempty label set.",
+      "clause": "dimension-and-frame",
+      "conclusion": "The saturation implication applies to every member of the union. A single counterexample from either frame class refutes the universal assertion.",
+      "definitions": "The cardinality of I gives d. The label bijection in each frame definition forces L to have d squared elements, as in the setup before Eq. (9).",
+      "dependencies": "IsSourceFrame unfolds to the disjunction IsMUBKD or IsGross. The finite index and label types support the matrix and coordinate sums.",
+      "hypotheses": "The target assumes 0 < Fintype.card I and requires IsSourceFrame for S before it quantifies the density matrix.",
+      "nonvacuity": "The computational and Fourier bases give a MUB pair in each positive dimension. The paper also gives Gross–Wigner frames in odd local dimensions.",
+      "quantifiers": "The target quantifies finite matrix indices and coordinate labels and then every frame on them in either of the two source classes.",
+      "scope_and_credit": "Theorem 1 and Appendix A supply the representation families for this question. The paper gives Lemma 1 in a broader strongly self-dual setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 1 the single squared overlap is one. In every positive dimension each overlap is nonzero since its squared modulus is 1/d.",
+      "clause": "mub-kirkwood-dirac",
+      "conclusion": "The witnesses identify every S l with the ordered projector product of Eq. (17) at the corresponding pair of labels.",
+      "definitions": "A column and its conjugate row give its rank-one projector. The order of the product is first the A projector, then the B projector as in Eq. (17).",
+      "dependencies": "The predicate uses Mathlib matrices, conjugate transpose, complex norm squared and the target’s columnProjector helper.",
+      "hypotheses": "The two square matrix identities make the columns orthonormal and complete. Each squared absolute overlap is the reciprocal of d.",
+      "nonvacuity": "The computational basis and the discrete Fourier basis give squared overlaps 1/d and realize this frame predicate.",
+      "quantifiers": "For a candidate KD frame there exist two basis matrices and a label bijection. The mutual unbiasedness condition covers every pair of columns.",
+      "scope_and_credit": "The paper uses mutual unbiasedness in Theorem 1. The additional convex-hull condition (A14) belongs to Lemma 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The branch includes a single factor and the dimension-one case. Positivity of q supplies nonzero residue modulus for all factors.",
+      "clause": "gross-wigner-domain",
+      "conclusion": "Every label is assigned the corresponding tensor phase-space operator in the selected basis. Both bijections preserve the original dimension and label count.",
+      "definitions": "The product basis Fin n → ZMod q has size q to the power n. Its square indexes the tensor phase space and has d squared labels.",
+      "dependencies": "The branch uses ZMod q and grossTensor with the constant function q. The NeZero witness enables finite residue sums and indexing.",
+      "hypotheses": "The factor count is positive and the common local dimension is positive and odd. The same unitary matrix U conjugates all source operators.",
+      "nonvacuity": "The one-factor Gross representation at q = 3 uses the residue basis and the full set of nine phase-space labels.",
+      "quantifiers": "The Gross branch witnesses one local dimension q, a factor count n, matrix and label bijections and an orthonormal change of basis for the entire frame.",
+      "scope_and_credit": "The preprint on p. 3 defines the local odd-dimensional Gross–Wigner representation and allows the n-fold tensor extension with dimension q to the power n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reducing the exponent modulo q preserves the phase of a qth root of unity. The normalization is defined at every admitted q.",
+      "clause": "gross-wigner-normalization",
+      "conclusion": "The factor 1/q² normalizes the origin. Each local phase-space operator is its conjugate by the phased displacement and its adjoint.",
+      "definitions": "The phase is exp(2πi/q). The displacement uses X raised to a then Z raised to b, with the positive exponent ab(q+1)/2 for the scalar phase.",
+      "dependencies": "The target uses the shift, clock, phase-adjusted displacement, origin, local conjugation and tensor helpers. Eq. (20) specifies the dual frame, and Eq. (9) uses S for Q.",
+      "hypotheses": "The Gross frame predicate provides positive odd q for Eq. (19) and uses the same local construction in every tensor factor.",
+      "nonvacuity": "At q = 3 the origin sum defines the normalized operator whose nine conjugates are used in the fixed qutrit counterexample.",
+      "quantifiers": "Each local operator has two residue indices. The source origin sums over every pair, and the tensor construction uses every factor.",
+      "scope_and_credit": "The source normalization and phase are from Eqs. (19)–(20). The frozen target applies these formulas in the Gross branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both maximally mixed purity 1/d and pure-state purity one are included. They coincide in dimension one.",
+      "clause": "density-and-purity",
+      "conclusion": "The saturation implication applies to each admitted state at its own purity, as in the paragraph following (A2).",
+      "definitions": "Matrix.PosSemidef includes Hermiticity. The real part of the trace of rho squared equals its trace viewed as a real number.",
+      "dependencies": "This clause uses Mathlib matrix multiplication, trace and positive semidefiniteness. Coercing the finite cardinality supplies the real denominator.",
+      "hypotheses": "The state has trace one and is positive semidefinite. The two inequalities impose the full closed purity interval of Appendix A.",
+      "nonvacuity": "The normalized identity is a trace-one positive semidefinite state of purity 1/d. Appendix A identifies its uniform coordinates.",
+      "quantifiers": "For every allowed frame the target quantifies over all complex matrices rho meeting the state hypotheses. Each matrix determines its own purity.",
+      "scope_and_credit": "The authors vary the purity of actual density matrices in Appendix A. The Lean let binding expresses the stipulated value of the trace square.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coordinate satisfies both conditions. A nonzero imaginary part is incompatible with the premise even if the real part is positive.",
+      "clause": "complex-coordinates-and-positivity",
+      "conclusion": "Q-Shannon entropy here agrees with the MH-Shannon entropy of Eq. (15). Lemma 1 puts every MH-positive equality case in the Q-positive domain.",
+      "definitions": "The helper coordinate computes Tr(rho S_l†) as a complex number as in Eq. (9). The vanishing imaginary part gives realness.",
+      "dependencies": "The coordinate uses conjugate transpose from Eq. (9). Eqs. (14)–(15) identify the entropy on real coordinates and Lemma 1 preserves the equality cases.",
+      "hypotheses": "The frame and trace-one state ensure that the coordinates sum to one by Eqs. (8)–(10). Nonnegativity applies to every label.",
+      "nonvacuity": "The normalized identity has a uniform positive coordinate law. The source also supplies equality states whose coordinates include zeros.",
+      "quantifiers": "Every coordinate of each admitted state has imaginary part zero and real part at least zero.",
+      "scope_and_credit": "The source frames the fixed-purity question over Q-positive states and proves the reduction from MH-positive saturation in Lemma 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real.negMulLog evaluates to zero at zero. The sum includes all coordinate labels, including those with value zero.",
+      "clause": "shannon-entropy",
+      "conclusion": "The resulting sum equals the README entropy and the entropy in Eq. (15) on the real nonnegative law.",
+      "definitions": "Real.negMulLog implements negative x times its natural logarithm. Each summand applies it to the real part of the coordinate.",
+      "dependencies": "The helper uses a finite sum, the complex real projection and Real.negMulLog. Coordinate positivity identifies the input with a probability distribution.",
+      "hypotheses": "All complex coordinates are assumed real and nonnegative. The normalized trace-one frame gives a probability law.",
+      "nonvacuity": "The uniformly distributed normalized identity and the paper’s examples with only a part of the support both have this entropy.",
+      "quantifiers": "The entropy definition takes one summand for every label in the full finite coordinate type L.",
+      "scope_and_credit": "The natural-log formula is given in Eq. (15) and used for the fixed-purity saturation condition in Appendix A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Delta equal to one or d is allowed. Lemma 1 and Eq. (A8) give d ≤ D ≤ d² at equality and relate the two support endpoints to purities 1 and 1/d.",
+      "clause": "fixed-purity-equality-and-divisibility",
+      "conclusion": "The conclusion is D = delta times d. The interval 1 ≤ delta ≤ d identifies the natural witness with the bounded positive integer witness in the question.",
+      "definitions": "The equality uses the middle bound of Eq. (21) restated as (A2). Coordinate support counts the labels with a nonzero complex coordinate.",
+      "dependencies": "Support and entropy are computed from the same coordinate function Q. Eq. (A8) relates its support size and the derived purity at equality.",
+      "hypotheses": "The equality hypothesis follows the state, coordinate and purity premises. The positive lower endpoint makes the purity logarithm well-defined.",
+      "nonvacuity": "Appendix A supplies actual equality examples for each delta. The fixed Gross qutrit is another equality case with eight supported coordinates.",
+      "quantifiers": "For every admissible frame and state satisfying the entropy equality, there must exist a witness delta that may depend on that state.",
+      "scope_and_credit": "The authors ask necessity just before Lemma 2 after proving attainability for all the multiples. TrureTuring supplies the later negation of that necessity claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c429fe5b1b9953c743d99f0e08e181d3db84d9b2e07b64e9db67a80873f6839",
+  "repository": "lean4human/L4H-20261209-151532-B3EC-ThioSaturationSupportMultiples",
+  "reviewer_operation": "site-review-z-CnRdOmZKNOooSaXLtaVTbNL2B2LyZwNbVhRYLbPrE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The question before Lemma 2 refers to equality in the purity-dependent middle bound of (21), restated as (A2). The audit covers the frame disjunction, positive dimensions, actual density matrices, both purity endpoints, complex trace coordinates and their positivity, natural-log entropy and the implication to support δd with both bounds on δ. Lemma 1 puts every MH-positive equality case in the Q-positive domain. The construction (A9)–(A13) gives the sufficient examples, and the convex-hull condition (A14) belongs to Lemma 2. The frozen question asks the converse throughout the stated representation families.",
+  "source_digest": "72020963b1b81686961e731f1d635c5b89b9edec9769021839aae44509d193eb",
+  "target_id": "proposition"
+}

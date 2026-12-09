@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(d\\ge 1\\) and let \\(R\\) be any mutually unbiased Kirkwood–Dirac representation or any Gross–Wigner representation",
+      "id": "dimension-and-frame",
+      "lean_fragment": "∀ (I L : Type) [Fintype I] [DecidableEq I] [Fintype L],\n    0 < Fintype.card I →\n    ∀ (S : L → Matrix I I ℂ), ThioSaturationSupportMultiples.IsSourceFrame S →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the Kirkwood–Dirac case the frame operators are the ordered products of the rank-one projectors of two orthonormal bases with squared overlaps \\(1/d\\), as in Eq. (17).",
+      "id": "mub-kirkwood-dirac",
+      "lean_fragment": "∃ A B : Matrix I I ℂ, Aᴴ * A = 1 ∧ Bᴴ * B = 1 ∧\n    (∀ a b : I, Complex.normSq (∑ i : I, star (A i a) * B i b) = (Fintype.card I : ℝ)⁻¹) ∧\n    ∃ labels : L ≃ I × I, ∀ l : L,\n      S l = ThioSaturationSupportMultiples.columnProjector A (labels l).1 *\n        ThioSaturationSupportMultiples.columnProjector B (labels l).2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any Gross–Wigner representation of \\(n\\ge 1\\) qudits of the same positive odd local dimension \\(q\\), with \\(d=q^n\\)",
+      "id": "gross-wigner-domain",
+      "lean_fragment": "∃ q : ℕ, 0 < q ∧ Odd q ∧ ∃ hq : NeZero q,\n    ∃ n : ℕ, 0 < n ∧ ∃ basis : I ≃ (Fin n → ZMod q),\n    ∃ labels : L ≃ ((Fin n → ZMod q) × (Fin n → ZMod q)),\n    ∃ U : Matrix I I ℂ, Uᴴ * U = 1 ∧ ∀ l : L,\n      S l = U * (show Matrix I I ℂ from fun i j : I =>\n        ThioSaturationSupportMultiples.grossTensor n (fun _ => q) (fun _ => hq)\n          (labels l).1 (labels l).2 (basis i) (basis j)) * Uᴴ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the Gross–Wigner case use the normalized phase-space operators of Eqs. (19)–(20) and their tensor products",
+      "id": "gross-wigner-normalization",
+      "lean_fragment": "((q : ℂ) ^ 2)⁻¹ •\n    ∑ a : ZMod q, ∑ b : ZMod q, ThioSaturationSupportMultiples.grossDisplacement q a b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a complex \\(d\\times d\\) Hermitian positive semidefinite matrix \\(\\rho\\) of trace one",
+      "id": "density-and-purity",
+      "lean_fragment": "∀ rho : Matrix I I ℂ, rho.PosSemidef → Matrix.trace rho = 1 →\n    let Q : L → ℂ := fun l : L => ThioSaturationSupportMultiples.coordinate rho (S l)\n    let tau : ℝ := (Matrix.trace (rho * rho)).re\n    (∀ l : L, (Q l).im = 0 ∧ 0 ≤ (Q l).re) →\n    (Fintype.card I : ℝ)⁻¹ ≤ tau → tau ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all coordinates \\(Q_\\lambda\\) are real and nonnegative",
+      "id": "complex-coordinates-and-positivity",
+      "lean_fragment": "let Q : L → ℂ := fun l : L => ThioSaturationSupportMultiples.coordinate rho (S l)\n    let tau : ℝ := (Matrix.trace (rho * rho)).re\n    (∀ l : L, (Q l).im = 0 ∧ 0 ≤ (Q l).re) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All logarithms are natural and \\(0\\ln 0=0\\).",
+      "id": "shannon-entropy",
+      "lean_fragment": "noncomputable def ThioSaturationSupportMultiples.coordinateEntropy {L : Type} [Fintype L] (Q : L → ℂ) : ℝ :=\n  ∑ l : L, Real.negMulLog (Q l).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the entropy attains the fixed-purity lower bound\n\\[\n-\\sum_{\\lambda\\in\\Lambda} Q_\\lambda\\ln Q_\\lambda\n   =-\\ln\\tau+\\ln d.\n\\]\nMust the support size \\(D=\\#\\{\\lambda\\in\\Lambda:Q_\\lambda\\ne 0\\}\\) equal \\(\\delta d\\) for an integer \\(1\\le\\delta\\le d\\)?",
+      "id": "fixed-purity-equality-and-divisibility",
+      "lean_fragment": "ThioSaturationSupportMultiples.coordinateEntropy Q = -Real.log tau + Real.log (Fintype.card I) →\n    ∃ delta : ℕ, 1 ≤ delta ∧ delta ≤ Fintype.card I ∧\n      ThioSaturationSupportMultiples.coordinateSupport Q = delta * Fintype.card I",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ec99c15feae7f87a10b012c4a291274d16a4a4de",
+  "reading": {
+    "en": {
+      "contribution": "The target states the affirmative necessity claim for all equality cases in the MUB KD and odd-local Gross–Wigner families. It asks for support δd with integer δ between one and d.",
+      "credit": "Thio, De Bièvre, Barnes and Arvidsson-Shukur pose the question, give attainment at the dimension multiples and establish necessity under (A14) in Lemma 2. The pinned TrureTuring declaration gives the qutrit refutation.",
+      "motivation": "Appendix A relates the support size of an entropy minimizer to its purity by τ = d/D. The attainable supports determine which fixed purities yield equality.",
+      "statement": "Let \\(d\\ge 1\\) and let \\(R\\) be any mutually unbiased Kirkwood–Dirac representation or any Gross–Wigner representation of \\(n\\ge 1\\) qudits of the same positive odd local dimension \\(q\\), with \\(d=q^n\\). For a complex \\(d\\times d\\) Hermitian positive semidefinite matrix \\(\\rho\\) of trace one, write \\(Q_\\lambda=\\operatorname{Tr}(\\rho S_\\lambda^\\dagger)\\) for its coordinates in \\(R\\) and \\(\\tau=\\operatorname{Tr}(\\rho^2)\\) for its purity.\n\nSuppose all coordinates \\(Q_\\lambda\\) are real and nonnegative, \\(1/d\\le \\tau\\le 1\\), and the entropy attains the fixed-purity lower bound\n\\[\n-\\sum_{\\lambda\\in\\Lambda} Q_\\lambda\\ln Q_\\lambda\n   =-\\ln\\tau+\\ln d.\n\\]\nMust the support size \\(D=\\#\\{\\lambda\\in\\Lambda:Q_\\lambda\\ne 0\\}\\) equal \\(\\delta d\\) for an integer \\(1\\le\\delta\\le d\\)?",
+      "title": "Must entropy saturation have support size divisible by the dimension? (Thio et al., Appendix A)"
+    },
+    "zh": {
+      "contribution": "冻结目标把必要性问题写为肯定命题，问互无偏 Kirkwood–Dirac 表示及奇数局部维数 Gross–Wigner 表示中每个取等态的支持大小是否均为 δd，其中整数 δ 介于 1 与 d 之间。",
+      "credit": "Thio、De Bièvre、Barnes 和 Arvidsson-Shukur 提出问题并构造维数倍数的取等例，在附加条件 (A14) 下证明引理 2。固定的 TrureTuring 声明给出三维 Gross–Wigner 反例。",
+      "motivation": "附录 A 给出取等时支持大小与纯度的关系 τ = d/D。确定可以实现的坐标支持大小，即可确定哪些固定纯度能达到熵下界。",
+      "statement": "设 \\(d\\ge 1\\)。取任意由两组互无偏基给出的 Kirkwood–Dirac 表示，或由 \\(n\\ge 1\\) 个局部维数同为正奇数 \\(q\\) 的量子多能级系统给出的 Gross–Wigner 表示，后一种情形的总维数为 \\(d=q^n\\)。对任意复 \\(d\\times d\\) 厄米半正定迹一矩阵 \\(\\rho\\)，记其表示坐标为 \\(Q_\\lambda=\\operatorname{Tr}(\\rho S_\\lambda^\\dagger)\\)，纯度为 \\(\\tau=\\operatorname{Tr}(\\rho^2)\\)。\n\n假设所有坐标 \\(Q_\\lambda\\) 均为非负实数，\\(1/d\\le \\tau\\le 1\\)，且熵达到固定纯度下的下界\n\\[\n-\\sum_{\\lambda\\in\\Lambda} Q_\\lambda\\ln Q_\\lambda\n   =-\\ln\\tau+\\ln d.\n\\]\n坐标支持大小 \\(D=\\#\\{\\lambda\\in\\Lambda:Q_\\lambda\\ne 0\\}\\) 是否必等于 \\(\\delta d\\)，其中 \\(\\delta\\) 为满足 \\(1\\le\\delta\\le d\\) 的整数？",
+      "title": "熵下界取等时，坐标支持大小是否必为维数的倍数？（Thio 等，附录 A）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-151532-B3EC-ThioSaturationSupportMultiples",
+  "review_scope": {
+    "boundary_cases": "The target includes dimension one, both purity endpoints, zero coordinates and both endpoints of the multiplicity interval.",
+    "correspondence": {
+      "conclusion": "For each equality case a bounded integer δ must exist with support size δd. A natural number expresses the same positive integer witness.",
+      "correspondence": "The finite cardinality and label bijections supply d and d². By Lemma 1, MH-positive equality implies real nonnegative Q, so the frozen domain includes all source equality cases.",
+      "definitions": "Dimensions, frame operators, trace coordinates, purity, nonzero support and entropy follow Eqs. (9), (15), (17), (19)–(20) and Appendix A.",
+      "hypotheses": "The positive semidefinite trace-one matrix has real nonnegative coordinates, derived purity in [1/d, 1] and entropy equal to the middle lower bound of (21).",
+      "reviewer": "site-review-z-CnRdOmZKNOooSaXLtaVTbNL2B2LyZwNbVhRYLbPrE",
+      "scope": "Appendix A establishes attainment at the dimension multiples and proves necessity under (A14) in Lemma 2. The question concerns necessity for the two full source families.",
+      "source_statement": "arXiv:2611.04009v1, Appendix A, printed page 6, immediately before Lemma 2 asks whether the constructed support sizes D = δd exhaust the equality cases."
+    },
+    "dependencies": "The frozen target uses Mathlib and defines its own frame, coordinate, entropy and support functions. The separate Solution imports the pinned TrureTuring module.",
+    "domains": "The target uses finite complex matrices of positive dimension and finite labels for MUB KD or a Gross tensor frame of n positive and q positive odd.",
+    "nonvacuity": "The normalized identity is a state giving the uniform distribution on d² coordinates and saturating at τ = 1/d. Eqs. (A9)–(A13) give further equality cases.",
+    "preparer": "site-publication-ec99c15feae7f87a10b012c4a291274d16a4a4de",
+    "reviewer": "site-review-z-CnRdOmZKNOooSaXLtaVTbNL2B2LyZwNbVhRYLbPrE",
+    "source_sha256": "72020963b1b81686961e731f1d635c5b89b9edec9769021839aae44509d193eb",
+    "target_digest": "0ca53fde6c681e73ebbe096d867cd19a36a5e575ef248a91ff9fa0ef916c3290"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonathan J. Thio",
+      "Stephan De Bièvre",
+      "Crispin H. W. Barnes",
+      "David R. M. Arvidsson-Shukur"
+    ],
+    "locator": "arXiv:2611.04009v1, Appendix A, printed p. 6, right column immediately before Lemma 2 (archive locator A1.p8.1), “Whether these are the only possible D-values for which saturation occurs is not clear in general.”",
+    "path": "README.md",
+    "prior_credit": "Thio, De Bièvre, Barnes and Arvidsson-Shukur construct equality examples at D = δd in Appendix A and establish necessity under the additional MUB KD convex-hull hypothesis (A14) in Lemma 2. TrureTuring contributors refute the full assertion in ThioSaturationRefutation.result. Their Gross–Wigner qutrit state has purity 3/8, eight nonzero coordinates equal to 1/8 and entropy ln 8.",
+    "revision": "ec99c15feae7f87a10b012c4a291274d16a4a4de",
+    "sha256": "72020963b1b81686961e731f1d635c5b89b9edec9769021839aae44509d193eb"
+  },
+  "source_digest": "72020963b1b81686961e731f1d635c5b89b9edec9769021839aae44509d193eb",
+  "sources": {
+    "README.md": {
+      "sha256": "72020963b1b81686961e731f1d635c5b89b9edec9769021839aae44509d193eb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix ComplexOrder\n\n/-- The primitive phase in the Gross–Wigner representation. -/\nnoncomputable def ThioSaturationSupportMultiples.windowRoot (q : ℕ) : ℂ :=\n  Complex.exp (2 * Real.pi * Complex.I / q)\n\n/-- The cyclic shift sends the standard basis vector indexed by i to i + 1. -/\nnoncomputable def ThioSaturationSupportMultiples.shiftMatrix (q : ℕ) [NeZero q] : Matrix (ZMod q) (ZMod q) ℂ :=\n  Matrix.circulant (fun i : ZMod q => if i = 1 then 1 else 0)\n\n/-- The clock acts diagonally in the standard basis. -/\nnoncomputable def ThioSaturationSupportMultiples.clockMatrix (q : ℕ) : Matrix (ZMod q) (ZMod q) ℂ :=\n  Matrix.diagonal (fun i : ZMod q => ThioSaturationSupportMultiples.windowRoot q ^ i.val)\n\nnoncomputable def ThioSaturationSupportMultiples.displacement (q : ℕ) [NeZero q] (a b : ZMod q) :\n    Matrix (ZMod q) (ZMod q) ℂ :=\n  ThioSaturationSupportMultiples.shiftMatrix q ^ a.val *\n    ThioSaturationSupportMultiples.clockMatrix q ^ b.val\n\n/-- The phase-adjusted Weyl displacement in the convention of Eq. (19). -/\nnoncomputable def ThioSaturationSupportMultiples.grossDisplacement (q : ℕ) [NeZero q] (a b : ZMod q) :\n    Matrix (ZMod q) (ZMod q) ℂ :=\n  ThioSaturationSupportMultiples.windowRoot q ^ (a * b * (((q + 1) / 2 : ℕ) : ZMod q)).val •\n    ThioSaturationSupportMultiples.displacement q a b\n\n/-- The source's sum, including its factor `1/q²`. -/\nnoncomputable def ThioSaturationSupportMultiples.grossOrigin (q : ℕ) [NeZero q] : Matrix (ZMod q) (ZMod q) ℂ :=\n  ((q : ℂ) ^ 2)⁻¹ •\n    ∑ a : ZMod q, ∑ b : ZMod q, ThioSaturationSupportMultiples.grossDisplacement q a b\n\n/-- Local phase-space operators obtained by conjugating the origin by a displacement. -/\nnoncomputable def ThioSaturationSupportMultiples.grossLocal (q : ℕ) [NeZero q] (a b : ZMod q) :\n    Matrix (ZMod q) (ZMod q) ℂ :=\n  ThioSaturationSupportMultiples.grossDisplacement q a b * ThioSaturationSupportMultiples.grossOrigin q *\n    (ThioSaturationSupportMultiples.grossDisplacement q a b)ᴴ\n\n/-- Tensor product over the local odd dimensions, written on the dependent product basis. -/\nnoncomputable def ThioSaturationSupportMultiples.grossTensor (n : ℕ) (q : Fin n → ℕ) (hq : ∀ k : Fin n, NeZero (q k))\n    (a b i j : (k : Fin n) → ZMod (q k)) : ℂ :=\n  ∏ k : Fin n, @ThioSaturationSupportMultiples.grossLocal (q k) (hq k) (a k) (b k) (i k) (j k)\n\n/-- Rank-one projector of a column of a complex orthonormal basis matrix. -/\nnoncomputable def ThioSaturationSupportMultiples.columnProjector {I : Type} (U : Matrix I I ℂ) (a : I) : Matrix I I ℂ :=\n  Matrix.vecMulVec (fun i : I => U i a) (fun j : I => star (U j a))\n\n/-- Source MUB-KD frames, Eq. (17), with both complete bases and all overlaps. -/\ndef ThioSaturationSupportMultiples.IsMUBKD {I L : Type} [Fintype I] [DecidableEq I]\n    (S : L → Matrix I I ℂ) : Prop :=\n  ∃ A B : Matrix I I ℂ, Aᴴ * A = 1 ∧ Bᴴ * B = 1 ∧\n    (∀ a b : I, Complex.normSq (∑ i : I, star (A i a) * B i b) = (Fintype.card I : ℝ)⁻¹) ∧\n    ∃ labels : L ≃ I × I, ∀ l : L,\n      S l = ThioSaturationSupportMultiples.columnProjector A (labels l).1 *\n        ThioSaturationSupportMultiples.columnProjector B (labels l).2\n\n/-- Exact odd-local Gross tensor frames, allowing relabeling and an arbitrary orthonormal\ncomputational basis. The dual operators are `card I • S l` as in Eq. (20). -/\ndef ThioSaturationSupportMultiples.IsGross {I L : Type} [Fintype I] [DecidableEq I]\n    (S : L → Matrix I I ℂ) : Prop :=\n  ∃ q : ℕ, 0 < q ∧ Odd q ∧ ∃ hq : NeZero q,\n    ∃ n : ℕ, 0 < n ∧ ∃ basis : I ≃ (Fin n → ZMod q),\n    ∃ labels : L ≃ ((Fin n → ZMod q) × (Fin n → ZMod q)),\n    ∃ U : Matrix I I ℂ, Uᴴ * U = 1 ∧ ∀ l : L,\n      S l = U * (show Matrix I I ℂ from fun i j : I =>\n        ThioSaturationSupportMultiples.grossTensor n (fun _ => q) (fun _ => hq)\n          (labels l).1 (labels l).2 (basis i) (basis j)) * Uᴴ\n\n/-- The MUB Kirkwood–Dirac and odd-local Gross–Wigner source classes. -/\ndef ThioSaturationSupportMultiples.IsSourceFrame {I L : Type} [Fintype I] [DecidableEq I]\n    (S : L → Matrix I I ℂ) : Prop :=\n  ThioSaturationSupportMultiples.IsMUBKD S ∨ ThioSaturationSupportMultiples.IsGross S\n\n/-- Eq. (9), before taking a real part. -/\nnoncomputable def ThioSaturationSupportMultiples.coordinate {I : Type} [Fintype I] (rho S : Matrix I I ℂ) : ℂ :=\n  Matrix.trace (rho * Sᴴ)\n\n/-- Number of nonzero coordinates. -/\nnoncomputable def ThioSaturationSupportMultiples.coordinateSupport {L : Type} [Fintype L] (Q : L → ℂ) : ℕ :=\n  (Finset.univ.filter fun l : L => Q l ≠ 0).card\n\n/-- Natural-log Shannon entropy with zero contribution at zero. -/\nnoncomputable def ThioSaturationSupportMultiples.coordinateEntropy {L : Type} [Fintype L] (Q : L → ℂ) : ℝ :=\n  ∑ l : L, Real.negMulLog (Q l).re\n\n/-- Thio et al., Appendix A, p. 6. Every state saturating the fixed-purity bound\nin one of the source representations has a support size divisible by the dimension. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (I L : Type) [Fintype I] [DecidableEq I] [Fintype L],\n    0 < Fintype.card I →\n    ∀ (S : L → Matrix I I ℂ), ThioSaturationSupportMultiples.IsSourceFrame S →\n    ∀ rho : Matrix I I ℂ, rho.PosSemidef → Matrix.trace rho = 1 →\n    let Q : L → ℂ := fun l : L => ThioSaturationSupportMultiples.coordinate rho (S l)\n    let tau : ℝ := (Matrix.trace (rho * rho)).re\n    (∀ l : L, (Q l).im = 0 ∧ 0 ≤ (Q l).re) →\n    (Fintype.card I : ℝ)⁻¹ ≤ tau → tau ≤ 1 →\n    ThioSaturationSupportMultiples.coordinateEntropy Q = -Real.log tau + Real.log (Fintype.card I) →\n    ∃ delta : ℕ, 1 ≤ delta ∧ delta ≤ Fintype.card I ∧\n      ThioSaturationSupportMultiples.coordinateSupport Q = delta * Fintype.card I\n",
+    "state": "preparing",
+    "target_digest": "0ca53fde6c681e73ebbe096d867cd19a36a5e575ef248a91ff9fa0ef916c3290"
+  },
+  "target_id": "proposition"
+}

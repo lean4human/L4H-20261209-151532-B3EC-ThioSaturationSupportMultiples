@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-151532-B3EC-ThioSaturationSupportMultiples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(d\\ge 1\\) and let \\(R\\) be any mutually unbiased Kirkwood–Dirac representation or any Gross–Wigner representation of \\(n\\ge 1\\) qudits of the same positive odd local dimension \\(q\\), with \\(d=q^n\\). For a complex \\(d\\times d\\) Hermitian positive semidefinite matrix \\(\\rho\\) of trace one, write \\(Q_\\lambda=\\operatorname{Tr}(\\rho S_\\lambda^\\dagger)\\) for its coordinates in \\(R\\) and \\(\\tau=\\operatorname{Tr}(\\rho^2)\\) for its purity.\n\nSuppose all coordinates \\(Q_\\lambda\\) are real and nonnegative, \\(1/d\\le \\tau\\le 1\\), and the entropy attains the fixed-purity lower bound\n\\[\n-\\sum_{\\lambda\\in\\Lambda} Q_\\lambda\\ln Q_\\lambda\n   =-\\ln\\tau+\\ln d.\n\\]\nMust the support size \\(D=\\#\\{\\lambda\\in\\Lambda:Q_\\lambda\\ne 0\\}\\) equal \\(\\delta d\\) for an integer \\(1\\le\\delta\\le d\\)?",
+          "title": "Must entropy saturation have support size divisible by the dimension? (Thio et al., Appendix A)",
+          "value": "The possible support sizes determine which purities can attain the entropy lower bound, because Appendix A gives the relation τ = d/D at equality."
+        },
+        "zh": {
+          "statement": "设 \\(d\\ge 1\\)。取任意由两组互无偏基给出的 Kirkwood–Dirac 表示，或由 \\(n\\ge 1\\) 个局部维数同为正奇数 \\(q\\) 的量子多能级系统给出的 Gross–Wigner 表示，后一种情形的总维数为 \\(d=q^n\\)。对任意复 \\(d\\times d\\) 厄米半正定迹一矩阵 \\(\\rho\\)，记其表示坐标为 \\(Q_\\lambda=\\operatorname{Tr}(\\rho S_\\lambda^\\dagger)\\)，纯度为 \\(\\tau=\\operatorname{Tr}(\\rho^2)\\)。\n\n假设所有坐标 \\(Q_\\lambda\\) 均为非负实数，\\(1/d\\le \\tau\\le 1\\)，且熵达到固定纯度下的下界\n\\[\n-\\sum_{\\lambda\\in\\Lambda} Q_\\lambda\\ln Q_\\lambda\n   =-\\ln\\tau+\\ln d.\n\\]\n坐标支持大小 \\(D=\\#\\{\\lambda\\in\\Lambda:Q_\\lambda\\ne 0\\}\\) 是否必等于 \\(\\delta d\\)，其中 \\(\\delta\\) 为满足 \\(1\\le\\delta\\le d\\) 的整数？",
+          "title": "熵下界取等时，坐标支持大小是否必为维数的倍数？（Thio 等，附录 A）",
+          "value": "附录 A 给出取等时的关系 τ = d/D，因此可能的坐标支持大小决定哪些纯度可以达到熵下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonathan J. Thio",
+          "Stephan De Bièvre",
+          "Crispin H. W. Barnes",
+          "David R. M. Arvidsson-Shukur"
+        ],
+        "locator": "arXiv:2611.04009v1, Appendix A, printed p. 6, right column immediately before Lemma 2 (archive locator A1.p8.1), “Whether these are the only possible D-values for which saturation occurs is not clear in general.”",
+        "path": "README.md",
+        "prior_credit": "Thio, De Bièvre, Barnes and Arvidsson-Shukur construct equality examples at D = δd in Appendix A and establish necessity under the additional MUB KD convex-hull hypothesis (A14) in Lemma 2. TrureTuring contributors refute the full assertion in ThioSaturationRefutation.result. Their Gross–Wigner qutrit state has purity 3/8, eight nonzero coordinates equal to 1/8 and entropy ln 8.",
+        "revision": "ec99c15feae7f87a10b012c4a291274d16a4a4de",
+        "sha256": "72020963b1b81686961e731f1d635c5b89b9edec9769021839aae44509d193eb"
+      },
+      "state": "preparing",
+      "target_digest": "0ca53fde6c681e73ebbe096d867cd19a36a5e575ef248a91ff9fa0ef916c3290"
+    }
+  }
 }
